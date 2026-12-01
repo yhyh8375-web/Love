@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>For You 💗</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+
+      font-family: Arial, sans-serif;
+
+      background:
+        linear-gradient(135deg, #ff9fc8, #ffd6e8);
+    }
+
+    .card {
+      width: 88%;
+      max-width: 380px;
+      padding: 35px 25px;
+
+      text-align: center;
+
+      background: rgba(255,255,255,0.9);
+      border-radius: 28px;
+
+      box-shadow:
+        0 15px 40px rgba(100,30,60,0.25);
+    }
+
+    .heart {
+      font-size: 55px;
+      animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+      50% {
+        transform: scale(1.15);
+      }
+    }
+
+    h1 {
+      color: #ff3f86;
+      margin: 10px 0;
+    }
+
+    p {
+      color: #555;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    button {
+      margin-top: 10px;
+
+      border: none;
+      border-radius: 30px;
+
+      padding: 13px 28px;
+
+      background: #ff4f91;
+      color: white;
+
+      font-size: 16px;
+
+      box-shadow: 0 7px 20px rgba(255,79,145,.35);
+    }
+
+    button:active {
+      transform: scale(.95);
+    }
+
+    #message {
+      display: none;
+      margin-top: 20px;
+      color: #ff3f86;
+      font-weight: bold;
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -30px;
+      pointer-events: none;
+
+      animation: float 5s linear forwards;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <div class="heart">💗</div>
+
+    <h1>For You</h1>
+
+    <p>
+      I have something to tell you...
+    </p>
+
+    <p>
+      You are really special to me 🥺💗
+    </p>
+
+    <button onclick="showMessage()">
+      Open Me 💌
+    </button>
+
+    <div id="message">
+      Please love me back 💗🥺
+      <br><br>
+      You mean a lot to me. 💕
+    </div>
+
+  </div>
+
+  <script>
+
+    function showMessage() {
+      document.getElementById("message").style.display = "block";
+    }
+
+    setInterval(function() {
+
+      const heart = document.createElement("div");
+
+      heart.className = "floating-heart";
+
+      heart.innerHTML = ["💗","💕","💖","💓","💞"][
+        Math.floor(Math.random() * 5)
+      ];
+
+      heart.style.left =
+        Math.random() * 100 + "vw";
+
+      heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+      heart.style.animationDuration =
+        (4 + Math.random() * 3) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(function() {
+        heart.remove();
+      }, 7000);
+
+    }, 500);
+
+  </script>
+
+</body>
+</html>
